@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #ffafbd, #ffc3a0, #a1c4fd); /* Aesthetic Pastel Blend */
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 35px;
+        border-radius: 30px;
+        text-align: center;
+        width: 85%;
+        max-width: 380px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        display: none;
+        border: 2px solid #fff;
+    }
+
+    .active { display: block; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    h1 { color: #ff4d94; font-size: 26px; margin-bottom: 10px; }
+    p { color: #555; font-size: 16px; line-height: 1.6; }
+
+    .btn {
+        background: #ff4d94;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: 0 5px 15px rgba(255, 77, 148, 0.3);
+    }
+
+    .confetti { position: absolute; width: 12px; height: 12px; animation: fall 3s linear forwards; }
+    @keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+</style>
+</head>
+<body onload="party(10)">
+
+    <div id="w1" class="card active">
+        <h1>Oye Madam Ji! ߑ</h1>
+        <p>Aapki permission ke bina toh patta bhi nahi hilta, toh b-day kaise shuru hota? <br><b>Malkin</b>, kya hum aage badhein?</p>
+        <button class="btn" onclick="go(1, 2)">hmm kutte! ߘ</button>
+    </div>
+
+    <div id="w2" class="card">
+        <h1>Scanning... ߔ</h1>
+        <p>System is checking for the world's cutest <b>Sweetie Pie</b>...</p>
+        <div style="font-size: 40px;">⌛</div>
+        <button class="btn" onclick="go(2, 3)">Result Dekho</button>
+    </div>
+
+    <div id="w3" class="card">
+        <h1>It's My Pookie! ߍ</h1>
+        <p>Aap jaisa koi nahi hai. You are the sweetest <b>Sweetie Pie</b> and the bestest friend. Meri life boring hoti agar aap nahi hoti!</p>
+        <div style="font-size: 30px;">(๑˃ᴗ˂)̵♡</div>
+        <button class="btn" onclick="go(3, 4)">One More Note</button>
+    </div>
+
+    <div id="w4" class="card">
+        <h1>Meri Jaan... ❤️</h1>
+        <p>Aap sirf meri bsf nahi, meri duniya ho. Hamesha aise hi happy happy rehna, varna system hang ho jayega! Love you so much!</p>
+        <div style="font-size: 30px;">(づ￣ ³￣)づ</div>
+        <button class="btn" onclick="go(4, 5)">Finally... ߎ</button>
+    </div>
+
+    <div id="w5" class="card">
+        <h1>HAPPY BIRTHDAY! ߎ</h1>
+        <p>Happy bithday bachha<b>Madam Ji</b>! Aaj toh party banti hai!</p>
+        <div style="font-size: 40px;">ߎߍߎ</div>
+        <button class="btn" onclick="party(100)">DHAMAKA! ߎ</button>
+    </div>
+
+<script>
+    function go(c, n) {
+        document.getElementById('w' + c).classList.remove('active');
+        document.getElementById('w' + n).classList.add('active');
+    }
+
+    function party(num) {
+        const colors = ['#ff4d94', '#ffafbd', '#a1c4fd', '#ffee00'];
+        for (let i = 0; i < num; i++) {
+            let c = document.createElement('div');
+            c.className = 'confetti';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.top = '-20px';
+            c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0%';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 3000);
+        }
+    }
+</script>
+</body>
+</html>
